@@ -113,7 +113,7 @@ take `t = P * m` with `m` from (D): every `p²`, `p ≤ N`, divides `t`
 (since `p² ∣ P`), and (E) gives the iff for each `a ∈ [1, N]` — the
 non-squarefree `a` are handled because their squared prime factor is
 `≤ N`, hence divides `t`, hence divides `a + t` too. -/
-theorem erdos_675_variants_squarefree_proof :
+theorem erdos_675_variants_squarefree :
     HasTranslationProperty {m : ℕ | Squarefree m} := by
   sorry
 

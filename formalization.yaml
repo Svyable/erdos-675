@@ -1,6 +1,13 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 
+# DRAFT — Erdős 675, squarefree translation property. Scaffold only (2026-12-07).
+# Solution.lean is sorry-marked TODOs; nothing here is Lean-checked yet.
+# Do NOT submit to Palomar until sorry_count is 0 and CI is green.
+# sorry_count counts the SOLUTION path only (7); Challenge.lean carries its
+# 1 sorry placeholder by design and is excluded, matching the 1168/291
+# convention. No submission or PR without Sven's tap.
+
 project:
   name: "Erdős Problem 675: the squarefree numbers have the translation property"
   description: >-
@@ -38,7 +45,7 @@ sources:
       "Elementary sieve theory implies that the set of squarefree numbers
       has the translation property." The fc statement
       erdos_675.variants.squarefree matches this sentence.
-    author_endorsement: "n/a"
+    author_endorsement: "not-contacted"
   - title: "Some unconventional problems in number theory"
     authors: ["Paul Erdős"]
     id: "10.1080/0025570X.1979.11976796"
@@ -60,14 +67,60 @@ sources:
       (parts.iii, the exp(N^c) lower bound) is NOT formalized here.
     author_endorsement: "not-contacted"
 
-formalization:
-  statement_source: "FormalConjectures/ErdosProblems/675.lean, erdos_675.variants.squarefree"
-  proof_status: "scaffold-only"
-  notes: >-
+status:
+  scope: >-
     Scaffold as of 2026-12-07: Challenge.lean carries the exact fc
     statement; Solution.lean carries the lemma chain (A)–(E) as
     sorry-marked TODOs with full proof sketches. Nothing Lean-checked
     yet (see README.md). A Palomar entry for erdos_675 does not exist
     yet on record (checked 2026-12-07); per fc AGENTS.md a research
     solved proof needs a formal_proof link to a Palomar entry, so one
-    must be created before the fc PR.
+    must be created before the fc PR. The earlier CRT framing of the
+    scan was wrong and is corrected in Solution.lean: the classical
+    proof is a counting/sieve argument, not a CRT construction.
+  sorry_count: 7
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Muse Spark"]
+      framework: "n/a"
+      tool_setup: "AI-assisted Lean development; Palomar-style scaffold."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Classical result (Ho 2026, §4); no mathematical priority claim.
+    Standalone mechanical verification and human source review must be
+    completed before submission.
+
+fidelity:
+  divergences: >-
+    Same statement as fc erdos_675.variants.squarefree at fc commit
+    599cfdfc, with IsTranslation / HasTranslationProperty copied from fc
+    675.lean. The Solution theorem is named erdos_675_variants_squarefree
+    to match Challenge (renamed from ..._squarefree_proof by EDITS.md);
+    the statement is unchanged.
+
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "No external review asserted. Draft only; no CI run yet."
+
+alignment:
+  namespace: "Erdos675"
+  statements:
+    - source: "Ho (2026), Prop. 1.3(i); Formal Conjectures 675, squarefree variant"
+      lean: "Erdos675.erdos_675_variants_squarefree"
+      module: "Challenge"
+      status: "in-progress"
+      note: "Target theorem; Solution carries the (A)–(E) lemma chain as sorry-marked TODOs."
+
+acknowledgements: >-
+  Paul Erdős for the problem; Boon Suan Ho for the classical sieve
+  argument; The Formal Conjectures Authors for the statement; Mathlib.
