@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 675: the squarefree numbers have the translation property"
+  description: >-
+    Source-based Lean formalization of the classical elementary-sieve fact
+    that the set of squarefree numbers has the translation property: for
+    every N there is t ≥ 1 such that, for all 1 ≤ a ≤ N, a is squarefree
+    iff a + t is squarefree. The proof is the counting argument of Ho
+    (2026), §4 (Proposition 1.3(i)): with P = ∏_{p ≤ N} p², look for
+    t = P·m; non-squarefree a ≤ N are handled automatically, and a count
+    shows some m ≤ 2N⁴P + 1 avoids ℓ² ∣ P·m + a for every squarefree
+    a ≤ N and every prime ℓ > N. This is a formalization of a known
+    classical result, NOT a new theorem. The growth-of-minimal-translation
+    question (fc parts.iii) and the Brun variant (fc variants.brun) are
+    explicitly OUT of scope.
+  authors:
+    - "Sven Hardy Benson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N36", "11N25", "11A07"]
+
+sources:
+  - title: "Erdős Problem #675"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "site maintainer"
+    id: "https://www.erdosproblems.com/675"
+    type: "web page"
+    location: "https://www.erdosproblems.com/675"
+    relationship: "formalizes"
+    note: >-
+      "Elementary sieve theory implies that the set of squarefree numbers
+      has the translation property." The fc statement
+      erdos_675.variants.squarefree matches this sentence.
+    author_endorsement: "n/a"
+  - title: "Some unconventional problems in number theory"
+    authors: ["Paul Erdős"]
+    id: "10.1080/0025570X.1979.11976796"
+    type: "article"
+    location: "https://doi.org/10.1080/0025570X.1979.11976796"
+    relationship: "formalizes"
+    note: "Original source (Er79), §5, p. 69."
+    author_endorsement: "n/a"
+  - title: "Squarefree translates and Erdős Problem 675"
+    authors: ["Boon Suan Ho"]
+    id: "https://boonsuan.github.io/erdos675_squarefree.pdf"
+    type: "web page"
+    location: "https://boonsuan.github.io/erdos675_squarefree.pdf"
+    relationship: "formalizes"
+    note: >-
+      Section 4, proof of Proposition 1.3(i), is the classical sieve
+      argument formalized here (existence of admissible translates, with
+      the explicit bound T(N) ≤ 3N⁴P²). The paper's main theorem
+      (parts.iii, the exp(N^c) lower bound) is NOT formalized here.
+    author_endorsement: "not-contacted"
+
+formalization:
+  statement_source: "FormalConjectures/ErdosProblems/675.lean, erdos_675.variants.squarefree"
+  proof_status: "scaffold-only"
+  notes: >-
+    Scaffold as of 2026-12-07: Challenge.lean carries the exact fc
+    statement; Solution.lean carries the lemma chain (A)–(E) as
+    sorry-marked TODOs with full proof sketches. Nothing Lean-checked
+    yet (see README.md). A Palomar entry for erdos_675 does not exist
+    yet on record (checked 2026-12-07); per fc AGENTS.md a research
+    solved proof needs a formal_proof link to a Palomar entry, so one
+    must be created before the fc PR.
