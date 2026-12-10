@@ -1,1 +1,16 @@
-{"challenge_module":"Challenge","definition_names":["Erdos675.IsTranslation","Erdos675.HasTranslationProperty"],"permitted_axioms":["propext","Quot.sound","Classical.choice"],"solution_module":"Solution","theorem_names":["Erdos675.erdos_675_variants_squarefree"]}
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos675.erdos_675.variants.squarefree"
+  ],
+  "definition_names": [
+    "Erdos675.IsTranslation",
+    "Erdos675.HasTranslationProperty"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
