@@ -2,19 +2,11 @@
 version: "v0.4"
 
 project:
-  name: "Erdős Problem 675: the squarefree numbers have the translation property"
+  name: "Erdős Problem 675: squarefree translation property"
   description: >-
-    Source-based Lean formalization of the classical elementary-sieve fact
-    that the set of squarefree numbers has the translation property: for
-    every N there is t ≥ 1 such that, for all 1 ≤ a ≤ N, a is squarefree
-    iff a + t is squarefree. The proof is the counting argument of Ho
-    (2026), §4 (Proposition 1.3(i)): with P = ∏_{p ≤ N} p², look for
-    t = P·m; non-squarefree a ≤ N are handled automatically, and a count
-    shows some m ≤ 2N⁴P + 1 avoids ℓ² ∣ P·m + a for every squarefree
-    a ≤ N and every prime ℓ > N. This is a formalization of a known
-    classical result, NOT a new theorem. The growth-of-minimal-translation
-    question (fc parts.iii) and the Brun variant (fc variants.brun) are
-    explicitly OUT of scope.
+    Classical formalization of the elementary sieve result: every finite initial
+    squarefree pattern admits a positive translate. A finite union bound with a
+    factorial-square modulus proves the exact formal-conjectures variant.
   authors:
     - "Sven Hardy Benson"
   license: "Apache-2.0"
@@ -27,47 +19,42 @@ classification:
 
 sources:
   - title: "Erdős Problem #675"
-    contributors:
-      - name: "Thomas Bloom"
-        role: "site maintainer"
     id: "https://www.erdosproblems.com/675"
     type: "web page"
     location: "https://www.erdosproblems.com/675"
     relationship: "formalizes"
-    note: >-
-      "Elementary sieve theory implies that the set of squarefree numbers
-      has the translation property." The fc statement
-      erdos_675.variants.squarefree matches this sentence.
-    author_endorsement: "n/a"
-  - title: "Some unconventional problems in number theory"
-    authors: ["Paul Erdős"]
-    id: "10.1080/0025570X.1979.11976796"
-    type: "article"
-    location: "https://doi.org/10.1080/0025570X.1979.11976796"
-    relationship: "formalizes"
-    note: "Original source (Er79), §5, p. 69."
-    author_endorsement: "n/a"
-  - title: "Squarefree translates and Erdős Problem 675"
+    author_endorsement: "not-contacted"
+  - title: "A squarefree lower bound for Erdős Problem 675"
     authors: ["Boon Suan Ho"]
     id: "https://boonsuan.github.io/erdos675_squarefree.pdf"
-    type: "web page"
+    type: "article"
     location: "https://boonsuan.github.io/erdos675_squarefree.pdf"
     relationship: "formalizes"
-    note: >-
-      Section 4, proof of Proposition 1.3(i), is the classical sieve
-      argument formalized here (existence of admissible translates, with
-      the explicit bound T(N) ≤ 3N⁴P²). The paper's main theorem
-      (parts.iii, the exp(N^c) lower bound) is NOT formalized here.
+    note: "Proposition 1.1, pp. 1–2; elementary finite sieve adaptation."
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures exact source declaration"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e45e0484418a66ec3bf9a9abcf36a5aa40fd7268/FormalConjectures/ErdosProblems/675.lean"
+    type: "web page"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/e45e0484418a66ec3bf9a9abcf36a5aa40fd7268/FormalConjectures/ErdosProblems/675.lean"
+    relationship: "formalizes"
+    note: "Erdos675.erdos_675.variants.squarefree; definitions and declaration byte-pinned."
     author_endorsement: "not-contacted"
 
-formalization:
-  statement_source: "FormalConjectures/ErdosProblems/675.lean, erdos_675.variants.squarefree"
-  proof_status: "scaffold-only"
-  notes: >-
-    Scaffold as of 2026-12-07: Challenge.lean carries the exact fc
-    statement; Solution.lean carries the lemma chain (A)–(E) as
-    sorry-marked TODOs with full proof sketches. Nothing Lean-checked
-    yet (see README.md). A Palomar entry for erdos_675 does not exist
-    yet on record (checked 2026-12-07); per fc AGENTS.md a research
-    solved proof needs a formal_proof link to a Palomar entry, so one
-    must be created before the fc PR.
+status:
+  scope: "Exact squarefree variant only; neither Brun variant nor growth bound claimed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2"]
+      framework: "ChatGPT"
+      tool_setup: "Lean 4.35.0-rc2 direct lean and built Mathlib, independent replay"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Apple silicon"
+      prompting_notes: "Classical formalization; no claim of mathematical novelty."
+  spend_usd: "not tracked"
