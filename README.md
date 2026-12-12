@@ -1,4 +1,35 @@
-# Erdős 675 — squarefree translation property (expansion scan, 2026-12-07)
+# Erdős 675 — squarefree translation property
+
+**Label: unconditional classical formalization — not novel mathematics,
+not a novel resolution, not conditional, not a reduction.**
+
+Proved in Lean (main CI green, standard axioms only, zero sorry in the
+solution path): the exact formal-conjectures variant
+`Erdos675.erdos_675.variants.squarefree :
+HasTranslationProperty {m : ℕ | Squarefree m}`
+(definitions/declaration pinned in `Challenge.lean`/`comparator.json`;
+proof in `Erdos675.lean`, wrapper in `Solution.lean`).
+
+Not claimed: parts (i) sums of two squares, (ii), (iii) growth bound,
+or the Brun variant. Part (i) remains the open research target; see
+`research/100-attacks-675i.md` (clone inherits the plan, never the
+proof status).
+
+Registry: no Palomar entry for Erdős 675 was found in the 2026-12-11
+registry search recorded in `research/100-attacks-675i.md`.
+Submission to Palomar and any upstream formal-conjectures PR are
+Sven's per-action decisions; nothing here has been submitted.
+License: `formalization.yaml` records Apache-2.0 for this package;
+no separate top-level `LICENSE` file is present in this repository.
+
+---
+
+## Historical scaffold notes (superseded)
+
+The notes below date from the Dec 7 expansion scan, before the
+squarefree proof landed. Statements there such as "nothing proved
+yet" and the old Palomar-entry note are superseded by the label above.
+
 
 ## Verdict: SCAFFOLDED (nothing proved yet)
 
